@@ -1,0 +1,13 @@
+# Parámetros del estudio. Los valores marcados como "propuesta" deben validarse con el asesor.
+unidad: distrito_anio_nivel
+niveles: [primaria, secundaria]
+alto_riesgo_cuantil: 0.80        # quintil superior (sensibilidad: 0.90)
+top_k_recall: 0.10               # recall en el 10 % de mayor riesgo
+anios_excluidos_como_prueba: [2020, 2021]
+min_matricula: null              # se fija al ver la distribución real de matrícula
+semillas: [0, 1, 2, 3, 4]        # propuesta
+n_bootstrap: 2000                # propuesta
+alpha: 0.05
+umbral_delta_auc_pr: 0.02        # propuesta
+umbral_brecha_recall: 0.10       # propuesta
+n_pliegues_departamento: 5
