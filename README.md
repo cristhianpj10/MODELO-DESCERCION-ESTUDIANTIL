@@ -45,7 +45,7 @@ Se comparan una línea de persistencia, Lasso, CART, XGBoost, LightGBM y un ensa
 
 - **Fuente:** Censo Educativo (ESCALE, Minedu), de acceso abierto, complementado con variables territoriales.
 - Los datos **no se redistribuyen** en este repositorio. Se descargan según [`data/README.md`](data/README.md).
-- Que las bases abiertas permitan calcular retirados y matrícula por distrito y nivel está **por verificarse**.
+- **Verificado con el año 2023:** las bases abiertas permiten calcular retirados y matrícula por distrito y nivel (primaria y secundaria). Falta descargar los demás años (2015–2024). Detalle y limitaciones en [`data/README.md`](data/README.md).
 
 ## Protocolo y pruebas estadísticas
 
@@ -90,6 +90,9 @@ pip install -r requirements.txt
 # 1) Ver cómo obtener los datos del Censo Educativo
 python src/download_censo.py
 
+# 1b) Con los archivos Resultados_AAAA en data/raw, construir el panel real
+python src/load_censo.py --raw data/raw --out data/processed/panel_raw.parquet
+
 # 2) Prueba de humo con datos sintéticos (NO son resultados del estudio)
 python src/run_experiment.py --synthetic
 
@@ -121,6 +124,7 @@ pytest -q
 ├── src/
 │   ├── config.py
 │   ├── download_censo.py
+│   ├── load_censo.py        # lee Resultados_AAAA.dbf reales y arma distrito-año-nivel
 │   ├── build_panel.py       # tasa de retiro, rezagos, alto riesgo
 │   ├── splits.py            # partición temporal y bloques por departamento
 │   ├── models.py            # persistencia, Lasso, CART, XGBoost, LightGBM, stacking
