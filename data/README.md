@@ -55,7 +55,7 @@ Reglas aplicadas por `src/load_censo.py`:
 
 Con `Resultados_2023`: 1 887 distritos con primaria y 1 843 con secundaria; 21 822 retirados en primaria y 40 021 en secundaria (tasas de 0,56 % y 1,34 %); el total C101 coincide con C102 en todos los colegios. Los retiros son los reportados por el director al 30/11, por lo que subestiman la deserción real.
 
-Problemas a resolver antes de modelar: muchas tasas distritales iguales a 0 (empates en el quintil superior), distritos con matrícula muy baja (118 combinaciones con menos de 30 alumnos) y pocos años descargados.
+Problemas a resolver antes de modelar: tasas distritales iguales a 0 en el 48 % de los distritos de primaria y el 32 % de los de secundaria (empates en el quintil superior), distritos con matrícula muy baja (118 combinaciones con menos de 30 alumnos) y pocos años descargados.
 
 ## Pendiente
 
