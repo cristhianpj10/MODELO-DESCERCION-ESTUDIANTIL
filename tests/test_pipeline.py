@@ -55,3 +55,30 @@ def test_holm_is_monotone_and_bounded():
     adj = holm_correction([0.01, 0.04, 0.03])
     assert all(0 <= a <= 1 for a in adj)
     assert adj[0] <= adj[2] <= adj[1]
+
+
+def test_load_censo_year_to_rows():
+    """El lector convierte cuadros C101/C102 en filas distrito-nivel y cuadra retirados."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    import pandas as pd
+    from load_censo import DCOLS, year_to_rows
+
+    def fila(cod, cuadro, tip, v, geo="150101", area="1"):
+        d = {c: 0 for c in DCOLS}
+        d["D01"] = v
+        return {"COD_MOD": cod, "ANEXO": "0", "NROCED": "3BS", "CUADRO": cuadro, "TIPDATO": tip,
+                "CODGEO": geo, "AREA_CENSO": area, **d}
+
+    df = pd.DataFrame([
+        fila("1", "C101", "01", 90), fila("1", "C101", "06", 10), fila("1", "C102", "01", 10),
+        fila("2", "C101", "01", 40, area="2"), fila("2", "C101", "06", 0),
+    ])
+    out = year_to_rows(df, 2023)
+    assert len(out) == 1
+    r = out.iloc[0]
+    assert (r["matricula"], r["retirados"], r["nivel"], r["departamento"]) == (140, 10, "secundaria", "15")
+    assert r["ret_c102_distinto"] == 0
+    assert abs(r["ruralidad"] - 40 / 140) < 1e-9
